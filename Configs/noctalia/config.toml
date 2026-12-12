@@ -1,0 +1,50 @@
+# ─────────────────────────────────────────────
+# atego — additional Noctalia config
+# Loads on top of the GUI-managed settings.toml (which still wins where it sets
+# the same key). This file only ADDS hooks + templates, so existing shell
+# behavior is unchanged.
+# ─────────────────────────────────────────────
+
+[hooks]
+# When the wallpaper is persisted (bar button, `noctalia msg wallpaper-set`,
+# or the loadouts picker), apply the matching loadout — each wallpaper has
+# exactly one loadout in ~/.config/scripts/loadouts. kitty/Emacs get the bar
+# colors from the templates below; their 16 ANSI colours come from pywal.
+# https://docs.noctalia.dev/noctalia/automation/hooks/
+wallpaper_changed = "$HOME/.config/scripts/images-photos-wallpapers/loadouts-wayland --apply \"$NOCTALIA_WALLPAPER_PATH\""
+
+# Session-start jobs (dwm-autostart equivalents):
+started = [
+    "sh -c 'pgrep -x emacs >/dev/null 2>&1 || exec emacs --daemon'",
+    "$HOME/.config/scripts/images-photos-wallpapers/loadouts-wayland --restore",
+    "$HOME/.config/scripts/system/trackpad-toggle-wayland --restore",
+    "noctalia msg templates-apply",
+]
+
+# Screenshots go to ~/Screenshots (like the old dwm scripts), not ~/Pictures.
+[shell.screenshot]
+directory = "~/Screenshots"
+
+# Hide workspace pills that have no open windows (unused tags don't show).
+[widget.workspaces]
+hide_when_empty = true
+
+# Theme Umbriel + kitty chrome + Doom Emacs from Noctalia's wallpaper palette:
+#   - umbriel: tabs, title bars, overview, borders follow the wallpaper
+#   - kitty: bar background/foreground/accent (kitty-bar.conf), ANSI 16 stays
+#     pywal (wal colors-kitty.conf loads first in kitty.conf)
+#   - emacs: noctalia-theme (bar colors); its 16 ANSI come from pywal via the
+#     emacs-apply-noctalia post_hook
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = ["umbriel"]
+
+[theme.templates.user.kitty-bar]
+input_path  = "$XDG_CONFIG_HOME/noctalia/templates/kitty-bar.conf"
+output_path = "$XDG_CONFIG_HOME/kitty/themes/bar.conf"
+post_hook   = "pkill -USR1 kitty"
+
+[theme.templates.user.noctalia-emacs]
+input_path  = "$XDG_CONFIG_HOME/noctalia/templates/emacs.el"
+output_path = "$XDG_CONFIG_HOME/doom/themes/noctalia-theme.el"
+post_hook   = "/home/atego/.config/scripts/system/emacs-apply-noctalia"

@@ -16,7 +16,7 @@
 files = []
 
 [include.optional]
-files = []
+files = ["opacity.toml", "focus.toml", "noctalia.toml"]
 
 # ==============================================================================
 # General
@@ -24,8 +24,8 @@ files = []
 # https://docs.noctalia.dev/umbriel/configuration/#general
 #
 [general]
-# autostart = ["noctalia", "kitty"]
-# xwayland = false
+ autostart = ["noctalia"]
+# xwayland = true
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
 # xwayland_native_resolution = true
 # Umbriel announces the X11 interface scale and cursor theme through XSETTINGS.
@@ -38,8 +38,6 @@ files = []
 # nvidia_sync_workaround = false
 # Modal dialogs hang on their parent window and follow it. Turn this off to keep them ordinary windows.
 # attach_modal_dialogs = false
-# Allow application activation requests to focus windows even without a trusted activation token.
-# focus_on_activate = true
 
 # ==============================================================================
 # Lid events
@@ -82,6 +80,15 @@ files = []
 # Blur uses a smaller radius than the built-in default.
 # https://docs.noctalia.dev/umbriel/appearance/
 #
+# Tags like dwm: nine fixed named workspaces homed on the laptop panel, so
+# every tag always exists (even empty) and Mod+9 works from any state.
+# Adjust the connector name if it changes (`umbriel outputs`).
+[output.eDP-2]
+workspaces = "global" # only named workspaces, created on demand — unused tags disappear
+
+[appearance]
+border_width = 0 # no window borders
+
 [appearance.blur]
 radius = 3
 
@@ -174,6 +181,10 @@ radius = 3
 [input.keyboard]
 numlock_toggle = true
 
+# Focus follows the pointer (dwm's focus-on-hover). Default lives in the
+# included focus.toml; Mod+Ctrl+Shift+F flips that file and reloads.
+# (Not in this file so the toggle can edit its own include reliably.)
+
 # Focus can follow the pointer across tiled, floating, and pinned windows.
 #
 # [input.focus]
@@ -211,158 +222,166 @@ numlock_toggle = true
 # Actions: https://docs.noctalia.dev/umbriel/actions/
 [keybinds]
 
-# Applications and session
-"Mod+Return" = { action = "spawn kitty", repeat = false }
-"Mod" = "spawn noctalia msg panel-toggle launcher"
-"Mod+Q" = { action = "window-close", repeat = false }
-"Mod+Escape" = "session-quit"
-"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+# ────────────────────────────────────────────────────────────────────────────
+# Keybindings recreated from ~/Linux_Config/dwm/config.h (Mod = Super/Win).
+# Intentionally NOT carried over:
+#   * Maximalist-mode binds (no Maximalist Mode on Wayland)
+#   * Mod+O / Mod+I  audio-switch binds
+#   * Mod+Shift_R    power menu
+# dwm binds without a Wayland equivalent are commented with their dwm meaning.
+# ─────────────────────────────────────────────────────────────────────────────
 
-# Media, volume and brightness keys from any input device, routed through the
-# Noctalia shell so its OSDs show. Safe while the session is locked.
-# https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
+# Applications and session
+"Mod+Return" = { action = "spawn kitty", repeat = false }                     # dwm Mod+Return: terminal (kitty)
+"Mod+N" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false } # launcher (kept from previous config)
+"Mod+P" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false } # dwm Mod+P: dmenu launcher
+"Mod+Q" = { action = "window-close", repeat = false }                         # dwm Mod+Q: kill focused window
+"Mod+Shift+Q" = { action = "spawn ~/.config/scripts/system/close-others-wayland", repeat = false } # dwm Mod+Shift+Q: kill all OTHER windows in this tag
+"Mod+B" = { action = "spawn helium-browser", repeat = false }                 # dwm Mod+B: browser
+"Mod+D" = { action = "spawn kitty -e concord", repeat = false }               # dwm Mod+D: discord (concord)
+"Mod+Shift+D" = { action = "spawn vesktop", repeat = false }                  # dwm Mod+Shift+D: vesktop
+"Mod+E" = { action = "spawn ~/.config/scripts/system/emacs-client-float", repeat = false } # dwm Mod+E: bigger floating emacs client
+"Mod+Shift+F" = { action = "spawn nautilus", repeat = false }                 # dwm Mod+Shift+F: file browser
+"Mod+Shift+R" = { action = "spawn ~/.config/scripts/audio-video/screenrecord-wayland toggle", repeat = false } # dwm Mod+Shift+R: screen record (wayland)
+"Mod+Shift+T" = { action = "spawn ~/.config/scripts/system/trackpad-toggle-wayland", repeat = false } # dwm Mod+Shift+T: trackpad toggle (wayland)
+"Mod+Alt+T" = { action = "spawn ~/.config/scripts/system/toggle-kitty-opacity-wayland", repeat = false } # dwm Mod+T kitty-opacity (wayland) — Mod+T is float
+"Mod+G" = { action = "spawn ~/.config/scripts/system/layout-gaps dec", repeat = false }          # dwm Mod+G: decrease gaps
+"Mod+Shift+G" = { action = "spawn ~/.config/scripts/system/layout-gaps inc", repeat = false }    # dwm Mod+Shift+G: increase gaps
+"Mod+Shift+W" = { action = "spawn ~/.config/scripts/images-photos-wallpapers/loadouts-wayland", repeat = false } # dwm Mod+Shift+W: loadouts picker (wayland)
+"Mod+C" = { action = "spawn ~/.config/scripts/audio-video/cam.sh --view", repeat = false } # dwm Mod+C: camera
+"Mod+BackSpace" = { action = "spawn noctalia msg session lock", repeat = false } # dwm Mod+BackSpace: lockscreen (was slock)
+"Mod+Shift+BackSpace" = "session-quit"                                        # dwm Mod+Shift+BackSpace: quit dwm
+"Mod+Ctrl+X" = { action = "spawn noctalia msg templates-apply", repeat = false } # dwm Mod+Ctrl+X: refresh xrdb colours -> re-apply palette
+
+# Tags / workspaces — dwm TAGKEYS. Tags are named workspaces created on demand
+# (`--create`), so every tag works from any state (Mod+9 included) but unused
+# tags disappear again, keeping the bar clean.
+"Mod+1" = "workspace-switch 1 --create"
+"Mod+2" = "workspace-switch 2 --create"
+"Mod+3" = "workspace-switch 3 --create"
+"Mod+4" = "workspace-switch 4 --create"
+"Mod+5" = "workspace-switch 5 --create"
+"Mod+6" = "workspace-switch 6 --create"
+"Mod+7" = "workspace-switch 7 --create"
+"Mod+8" = "workspace-switch 8 --create"
+"Mod+9" = "workspace-switch 9 --create"
+"Mod+Shift+1" = "window-move-to-workspace 1 --create"
+"Mod+Shift+2" = "window-move-to-workspace 2 --create"
+"Mod+Shift+3" = "window-move-to-workspace 3 --create"
+"Mod+Shift+4" = "window-move-to-workspace 4 --create"
+"Mod+Shift+5" = "window-move-to-workspace 5 --create"
+"Mod+Shift+6" = "window-move-to-workspace 6 --create"
+"Mod+Shift+7" = "window-move-to-workspace 7 --create"
+"Mod+Shift+8" = "window-move-to-workspace 8 --create"
+"Mod+Shift+9" = "window-move-to-workspace 9 --create"
+# dwm's Ctrl/Shift+Ctrl rows map to the closest equivalent:
+"Mod+Ctrl+1" = "workspace-swap 1"                                               # dwm toggleview: swap this workspace's windows with tag 1
+"Mod+Ctrl+2" = "workspace-swap 2"
+"Mod+Ctrl+3" = "workspace-swap 3"
+"Mod+Ctrl+4" = "workspace-swap 4"
+"Mod+Ctrl+5" = "workspace-swap 5"
+"Mod+Ctrl+6" = "workspace-swap 6"
+"Mod+Ctrl+7" = "workspace-swap 7"
+"Mod+Ctrl+8" = "workspace-swap 8"
+"Mod+Ctrl+9" = "workspace-swap 9"
+"Mod+Ctrl+Shift+1" = "window-move-to-workspace-silent 1 --create"               # dwm toggletag: move window without following
+"Mod+Ctrl+Shift+2" = "window-move-to-workspace-silent 2 --create"
+"Mod+Ctrl+Shift+3" = "window-move-to-workspace-silent 3 --create"
+"Mod+Ctrl+Shift+4" = "window-move-to-workspace-silent 4 --create"
+"Mod+Ctrl+Shift+5" = "window-move-to-workspace-silent 5 --create"
+"Mod+Ctrl+Shift+6" = "window-move-to-workspace-silent 6 --create"
+"Mod+Ctrl+Shift+7" = "window-move-to-workspace-silent 7 --create"
+"Mod+Ctrl+Shift+8" = "window-move-to-workspace-silent 8 --create"
+"Mod+Ctrl+Shift+9" = "window-move-to-workspace-silent 9 --create"
+"Mod+0" = { action = "overview-toggle spread", repeat = false }               # dwm Mod+0: view all tags -> window spread
+"Mod+Tab" = "workspace-focus-last"                                            # dwm Mod+Tab: swap between last 2 visited
+
+# Focus and movement — like dwm, J/K cycle focus (STACKKEYS), H/L resize master
+"Mod+J" = "window-focus-next"                                                 # dwm Mod+J: focusstack +1
+"Mod+K" = "window-focus-previous"                                             # dwm Mod+K: focusstack -1
+"Mod+Shift+J" = "window-swap-next"                                            # dwm Mod+Shift+J: pushstack +1 (swap with next in layout order)
+"Mod+Shift+K" = "window-swap-previous"                                        # dwm Mod+Shift+K: pushstack -1
+"Mod+H" = "window-modify-primary-extent -0.02"                                # dwm Mod+H: decrease master area
+"Mod+L" = "window-modify-primary-extent +0.02"                                # dwm Mod+L: increase master area
+"Mod+Left" = "window-focus-left"                                              # directional focus (kept)
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+Shift+Left" = "window-modify-width-left +0.05"                           # dwm Shift+Left resizeedge: expand left edge
+"Mod+Shift+Right" = "window-modify-width-left -0.05"                          # dwm Shift+Right resizeedge: shrink left edge
+"Mod+Shift+Up" = "window-modify-height-up +0.05"                              # dwm Shift+Up resizeedge: expand top edge
+"Mod+Shift+Down" = "window-modify-height-up -0.05"                            # dwm Shift+Down resizeedge: shrink top edge
+# Multi-monitor control (dwm Alt H/L/J/K)
+"Alt+H" = "window-move-to-output-previous"                                    # dwm Alt+H: move window to previous monitor
+"Alt+L" = "window-move-to-output-next"                                        # dwm Alt+L: move window to next monitor
+"Alt+J" = "output-focus-next"                                                 # dwm Alt+J: focus next monitor
+"Alt+K" = "output-focus-previous"                                             # dwm Alt+K: focus previous monitor
+
+# Window state and layout
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }             # dwm Mod+F: toggle fullscreen
+"Mod+T" = { action = "window-toggle-floating", repeat = false }               # KEPT: umbriel float toggle
+"Mod+Shift+Space" = { action = "window-toggle-floating", repeat = false }     # dwm Mod+Shift+Space: unfloat/float window
+"Mod+Ctrl+Shift+P" = { action = "window-toggle-pinned", repeat = false }           # alt sticky bind (kept)
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }      # maximize (kept)
+"Mod+Ctrl+Shift+F" = { action = "spawn ~/.config/scripts/system/focus-follows-mouse-toggle", repeat = false } # dwm Mod+Ctrl+Shift+F: focus-on-hover toggle
+"Mod+R" = "window-cycle-primary-extent"                                       # cycle width (kept)
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }                 # tab group (kept)
+"Mod+Ctrl+Right" = "window-modify-width-right +0.05"                          # dwm resizeedge: grow right edge
+"Mod+Ctrl+Left" = "window-modify-width-right -0.05"                           # dwm resizeedge: shrink right edge
+"Mod+Ctrl+Down" = "window-modify-height-down +0.05"                           # dwm resizeedge: grow bottom edge
+"Mod+Ctrl+Up" = "window-modify-height-down -0.05"                             # dwm resizeedge: shrink bottom edge
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
+
+# Master window count (dwm Mod+Shift+I / Mod+Ctrl+I)
+"Mod+Shift+I" = "layout-master-count-increase"
+"Mod+Ctrl+I" = "layout-master-count-decrease"
+
+# Layouts — toggle the current layout against scrolling (dwm's KP layout binds
+# were removed; this one key flips between your base layout and scrolling).
+"Mod+KP_0" = "workspace-set-layout toggle scrolling master"
+
+# Bar / status toggles (dwm Mod+Ctrl+B, Mod+Ctrl+T)
+"Mod+Ctrl+B" = { action = "spawn noctalia msg bar-toggle", repeat = false }
+
+# Umbriel extras kept from the previous config
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Space" = "scratchpad-toggle"
+"Mod+Alt+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false } # (moved here from Mod+Ctrl+Space)
+"Mod+Alt+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
+
+# Screenshots (dwm Mod+Shift+S full, Mod+Ctrl+S selection, Mod+F2 minimal) — Noctalia-native
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Mod+Ctrl+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+F2" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+
+# Special / media keys (routed through Noctalia so its OSDs show; safe while locked)
+"XF86Mail" = { action = "spawn helium-browser https://mail.google.com", repeat = false } # dwm XF86Mail: gmail
+"Mod+F9" = { action = "spawn helium-browser https://mail.google.com", repeat = false }   # dwm backup gmail bind
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
 "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
 "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
 "XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
 "XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
 "XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false } # dwm XF86AudioMicMute
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
-# Focus and movement
-"Mod+Left" = "window-focus-left"
-"Mod+Down" = "window-focus-down"
-"Mod+Up" = "window-focus-up"
-"Mod+Right" = "window-focus-right"
-"Mod+H" = "window-focus-left"
-"Mod+J" = "window-focus-down"
-"Mod+K" = "window-focus-up"
-"Mod+L" = "window-focus-right"
-"Mod+F1" = "window-focus-next"
-"Mod+Shift+Left" = "column-move-left"
-"Mod+Shift+Down" = "window-move-down"
-"Mod+Shift+Up" = "window-move-up"
-"Mod+Shift+Right" = "column-move-right"
-
-# Window state and layout
-"Mod+T" = { action = "window-toggle-floating", repeat = false }
-"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
-"Mod+P" = { action = "window-toggle-pinned", repeat = false }
-"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
-"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
-"Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
-"Mod+R" = "window-cycle-primary-extent"
-"Mod+Shift+R" = "window-cycle-primary-extent-back"
-"Mod+Minus" = "window-modify-primary-extent -0.02"
-"Mod+Equal" = "window-modify-primary-extent +0.02"
-"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
-"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
-"Mod+Comma" = "window-consume-left"
-"Mod+Period" = "window-consume-right"
-"Mod+Ctrl+Comma" = "window-consume-from-left"
-"Mod+Ctrl+Period" = "window-consume-from-right"
-# Needs layout.mode = "dwindle".
-# "Mod+Alt+T" = "layout-toggle-split"
-"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
-"Mod+Alt+Right" = "column-focus-tab-next"
-"Mod+Alt+Left" = "column-focus-tab-previous"
-"Mod+WheelUp" = "window-focus-left"
-"Mod+WheelDown" = "window-focus-right"
-# Magnify the output under the pointer, following it.
-"Mod+Ctrl+WheelUp" = "zoom-in"
-"Mod+Ctrl+WheelDown" = "zoom-out"
-"Mod+O" = { action = "overview-toggle", repeat = false }
-# Optional live window overview, independent of the workspace overview.
-# "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
-
-# Workspaces
-# Default binds use positional `--index` slots on the current output (for dynamic workspaces).
-# For global named workspaces (e.g. `workspaces = ["1", "2"]` or `[[workspace]]`), drop `--index`:
-#   "Mod+1" = "workspace-switch 1"            # jump to named workspace "1" on whichever output holds it
-#   "Mod+1" = "workspace-switch 1 --create"   # or create "1" on demand if not declared
-#   "Mod+Ctrl+1" = "workspace-switch 1 --pull" # move "1" onto this output, wherever it is
-# Move the whole workspace, retaining its name, layout, and windows.
-# "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
-# "Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
-# "Mod+Ctrl+W" = "workspace-move-to-output current WEB"
-# Return a moved workspace (or all moved workspaces) to its home output.
-# "Mod+Ctrl+H" = "workspace-return-home"
-# "Mod+Ctrl+Shift+H" = "workspace-return-home --all"
-# Swap the active workspace's windows with position 3, keeping their layout. Names stay in place.
-# "Mod+Ctrl+3" = "workspace-swap --index 3"
-"Mod+1" = "workspace-switch --index 1"
-"Mod+2" = "workspace-switch --index 2"
-"Mod+3" = "workspace-switch --index 3"
-"Mod+4" = "workspace-switch --index 4"
-"Mod+5" = "workspace-switch --index 5"
-"Mod+6" = "workspace-switch --index 6"
-"Mod+7" = "workspace-switch --index 7"
-"Mod+8" = "workspace-switch --index 8"
-"Mod+9" = "workspace-switch --index 9"
-"Mod+Shift+1" = "window-move-to-workspace --index 1"
-"Mod+Shift+2" = "window-move-to-workspace --index 2"
-"Mod+Shift+3" = "window-move-to-workspace --index 3"
-"Mod+Shift+4" = "window-move-to-workspace --index 4"
-"Mod+Shift+5" = "window-move-to-workspace --index 5"
-"Mod+Shift+6" = "window-move-to-workspace --index 6"
-"Mod+Shift+7" = "window-move-to-workspace --index 7"
-"Mod+Shift+8" = "window-move-to-workspace --index 8"
-"Mod+Shift+9" = "window-move-to-workspace --index 9"
-# Scratchpad
-"Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
-"Mod+Space" = "scratchpad-toggle"
-"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
-"Mod+Tab" = "scratchpad-focus-next"
-
 # ==============================================================================
-# Layout
-# New scrolling-layout windows start at half the output width. Without this
-# setting, each application chooses its starting width. Stacked columns retain
-# their most recently focused row when focus leaves and later returns.
-# https://docs.noctalia.dev/umbriel/layout/
+# Layout Modes
 [layout]
-# mode = "scrolling" # "scrolling", "dwindle", "master", or "stacking".
+mode = "master" # "scrolling", "dwindle", "master", or "stacking".
 extent_presets = [0.333, 0.5, 0.667]
 
-# What a tiled or stacking window's own maximize button does: "column" uses
-# normal layout maximize; "edges" fills the usable area without struts, gaps,
-# or borders. The window-toggle-maximize action is unaffected.
-# client_maximize = "column"
-
-[layout.stacking]
-# drop_zones = false # Disable edge and corner drop zones when dragging in the stacking layout.
-# What each drop zone does with a window dropped on it: "region" puts it in the zone's
-# half or quarter, "maximize" maximizes it instead, and "none" leaves the zone empty.
-# The keys are the region names window-set-region uses.
-# [layout.stacking.drop_zone_actions]
-# top = "maximize"
-
 [layout.scrolling]
-default_extent_fraction = 0.5
-# Center the window picked in the overview, as column-center would.
-# center_on_overview_select = true
+default_extent_fraction = 1
 
-# A tab group shows one window at a time below a bar of titles, and stacks and
-# resizes like any row of its column. Mod+W tabs the focused window with the
-# windows stacked beside it; Mod+Shift+J/K move a tab out of its group or a
-# window into one. Click, scroll, or drag a title to switch, reorder, or pull it
-# out.
-# [layout.tabs]
-# default_display = "normal"
-# new_tab_position = "after_active"
-# middle_click_closes = true
-#
-# [appearance.tab_bar]
-# style = "titles"         # "indicator" draws thin slots without titles
-# height = 24
-# gap = -1                 # space between bar and window; -1 follows layout.gap
-# font = "sans 10"
-# visible = true           # false hides every bar; tabs keep working
-# hide_when_single = false
-# max_tabs = 6            # show at most 6 slots; more tabs scroll
-# overflow = "scroll"      # or "shrink" to fit every tab
+[layout.master]
+position = "left"
+default_width_fraction = 0.5
+new_on_top = true
+new_becomes_master = true
 
 # ==============================================================================
 # Window rules
@@ -411,9 +430,6 @@ match.title = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
 default_maximize = false
 default_position = { x = 20, y = 20, anchor = "bottom_right" }
-# Uncomment both to keep focus on your current window when Picture-in-Picture opens or requests activation.
-# default_focused = false
-# focus_on_activate = false
 
 [[window_rule]]
 match.title = "^notificationtoasts_.+_desktop"
@@ -478,8 +494,6 @@ default_pinned = true
 # modal = false
 # A shown scratchpad hides when you switch workspace. Turn this on to keep it up across workspaces.
 # sticky = true
-# Applications launched while the scratchpad is shown join it. Turn this off to open them on the workspace under it.
-# capture_launches = false
 # Tile the scratchpad's windows instead of floating them; takes the [[workspace]] layout keys.
 # layout.mode = "dwindle"
 
@@ -540,8 +554,8 @@ blur_optimized = false
 # Spread: https://docs.noctalia.dev/umbriel/spread-overview/
 # Animation: https://docs.noctalia.dev/umbriel/animation/
 #
-# [overview]
-# titles = true # Window title along the bottom of each card.
+ [overview]
+ titles = true # Window title along the bottom of each card.
 # close_buttons = true # Close button on each card.
 #
 # Optional window overview preferences. all_outputs = true gathers windows on
@@ -549,7 +563,6 @@ blur_optimized = false
 # [overview.spread]
 # all_workspaces = true
 # all_outputs = true
-# workspace_strip = true # Live workspace miniatures: click to switch, drop a card to move it.
 #
 [hot_corners.top_left]
 enabled = true
@@ -598,3 +611,4 @@ action = "overview-open"
 # [[layer_rule]]
 # match.namespace = "^noctalia-notification$"
 # block_capture = true
+

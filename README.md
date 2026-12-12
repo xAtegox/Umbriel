@@ -1,73 +1,95 @@
-<p align="center">
-  <img src="https://assets.noctalia.dev/?file=umbriel.svg" alt="Umbriel Logo" style="width: 192px" />
-</p>
+# Umbriel + Noctalia (dwm-style Wayland setup)
 
-<p align="center">
-  <a href="https://docs.noctalia.dev/umbriel/">
-    <img src="https://img.shields.io/badge/docs-fbf099?style=for-the-badge&logo=gitbook&logoColor=110f3d&labelColor=fbf099" alt="Documentation" />
-  </a>
-  <a href="https://discord.noctalia.dev">
-    <img src="https://img.shields.io/badge/discord-fbf099?style=for-the-badge&logo=discord&logoColor=110f3d&labelColor=fbf099" alt="Discord" />
-  </a>
-</p>
+Umbriel is a Wayland compositor; Noctalia is its shell (bar, launcher, OSD,
+notifications). This repo holds the Umbriel **source** and the working
+**configs** (`Configs/`) — a dwm/X11 setup recreated on Wayland with the same
+muscle memory (tags, J/K focus, H/L master, Alt monitor moves).
 
-# Umbriel
+## Dependencies
 
-A Wayland compositor designed for daily use, with scrolling, dwindle, master, and stacking layouts, per-output workspaces, window rules, blur, shadows, and fluid animations.
+Runtime (Arch/CachyOS packages):
 
-It runs independently and pairs with [Noctalia](https://github.com/noctalia-dev/noctalia), which provides a first-class desktop shell on top. Under the hood: C++23, [wlroots](https://gitlab.freedesktop.org/wlroots/wlroots), and `umbrielfx`, an in-tree hard fork of [SceneFX](https://github.com/wlrfx/scenefx).
+```
+umbriel noctalia            # the WM + shell (from repo packages)
+wlroots0.20 libinput libxkbcommon wayland pixman cairo pango glib2
+libdrm libdisplay-info lcms2 libei libxcb xcb-util-wm tomlplusplus
+mesa libglvnd jemalloc xorg-xwayland xdg-desktop-portal-umbriel
+```
 
-## Why Umbriel?
+Helper tools used by the keybinds/scripts:
 
-There is no single killer feature: we were disappointed with the choices available, so we built the compositor we wanted to live in. That is how Noctalia came to life, and this is its compositor side.
+```
+kitty fzf grim slurp wal (python-pywal) wl-screenrec   # wl-clipboard optional
+```
 
-We want one desktop for productivity and gaming: flexible layouts, tab groups, and scratchpads for organizing work, alongside HDR, variable refresh rate, and configurable fullscreen presentation for games.
+Optional: Doom Emacs (theming is wired into the Noctalia templates).
 
-To understand the values and philosophy guiding the project, read our [ethos](https://noctalia.dev/ethos).
+Build (only if building from source):
 
-## Features
+```
+meson ninja gcc/clang pkg-config wayland-scanner python3 zig
+```
 
-- **Layouts:** [scrolling](docs/user/layout-scrolling.md), [dwindle](docs/user/layout-dwindle.md), [master](docs/user/layout-master.md), and [stacking](docs/user/layout-stacking.md) per workspace, with [tab groups](docs/user/tab-groups.md), [scratchpads](docs/user/scratchpad.md), and mouse-driven resizing and reordering
-- **Workspaces and outputs:** independent workspaces per output, hotplug restoration, fractional scaling, and [virtual outputs](docs/user/outputs.md#virtual-outputs) for [game streaming](docs/user/streaming.md)
-- **Windows:** [window rules](docs/user/window-rules.md), [layer rules](docs/user/layer-rules.md), optional [title bars](docs/user/title-bars.md), [stacking drop zones](docs/user/layout-stacking.md#drop-zones-and-region-placement), and an animated overview
-- **Visuals:** blur, shadows, rounded corners, double borders, animations, and [GLSL effect presets](docs/user/effects.md)
-- **Gaming and display:** opt-in [HDR](docs/user/display-features.md#hdr), [variable refresh rate](docs/user/display-features.md#variable-refresh-rate), [tearing](docs/user/display-features.md#tearing), [direct scanout](docs/user/display-features.md#direct-scanout), and explicit sync, where hardware and clients support them
-- **Input:** keyboard, touchpad gestures, touch, tablets, input methods, and pointer locking and confinement
-- **Integration:** on-demand [Xwayland](docs/user/xwayland.md), [sandboxed connections](docs/user/security.md), layer shell, session lock, and screen sharing through [xdg-desktop-portal-umbriel](https://github.com/noctalia-dev/xdg-desktop-portal-umbriel)
-- **Configuration:** live-reloaded TOML with includes and diagnostics, plus IPC and runtime inspection
+## Install
 
-## Install and run
+```sh
+# 1. Build + install Umbriel (or just install the repo package)
+meson setup build && ninja -C build
+sudo meson install -C build
 
-See the [installation guide](docs/user/installation.md) for distribution packages, Nix, and source builds, then pick Umbriel in your display manager or run `start-umbriel` from a TTY. The [default keybinds](docs/user/keybinds.md#default-keybinds) open kitty with mod+Return and the Noctalia launcher with mod alone.
+# 2. Install Noctalia from your package manager.
 
-## Configuration
+# 3. Put the configs in place (symlinks, dotfiles-style)
+ln -s "$PWD/Configs/umbriel"  ~/.config/umbriel
+ln -s "$PWD/Configs/noctalia" ~/.config/noctalia
 
-Copy [`examples/config.toml`](examples/config.toml) to `~/.config/umbriel/config.toml` to start; changes apply live. The [online documentation](https://docs.noctalia.dev/umbriel/) is the full reference.
+# 4. Start a session (log out/in, or from a tty):
+start-umbriel        # launches umbriel + noctalia
+```
 
-## Contributing
+Configs are hot-reloaded — editing `Configs/**` applies live. You can also
+swap configs at runtime without touching the file:
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development builds, code style, and checks, and [SCOPE.md](SCOPE.md) for what the project takes on and declines; please skim it before opening a feature request. Bug reports are always welcome, and help and design discussion happen on [Discord](https://discord.noctalia.dev).
+```sh
+umbriel msg config-replace ~/Linux_Config/umbriel-noctalia/Configs/umbriel/config.toml
+umbriel config validate   # check edits
+```
 
-See [MAINTAINERS.md](MAINTAINERS.md) for trusted release signers and the signature policy.
+## Notes on the setup
 
-## Acknowledgements
+- **Tags** behave like dwm: `Mod+1..9` (created on demand), windows stay on
+  their tag, empty tags hide in the bar.
+- **kitty + Emacs** use the bar palette for background/foreground/accent, and
+  pywal for the 16 ANSI terminal colors.
+- **Loadouts**: the Noctalia `wallpaper_changed` hook runs
+  `loadouts-wayland --apply` so each wallpaper applies its matching loadout
+  (banner, fastfetch, keyboard, wal colors).
+- **Screenshots** go to `~/Screenshots`.
+- `Configs/umbriel/noctalia.toml` + `opacity.toml` are generated at runtime
+  (Noctalia theme / opacity toggle) — safe to ignore in git.
 
-Umbriel would not exist without the work of these projects, and we are grateful to everyone who builds and maintains them:
+## Keybinds (Mod = Super/Win)
 
-- [wlroots](https://gitlab.freedesktop.org/wlroots/wlroots): the compositor library Umbriel is built on.
-- [SceneFX](https://github.com/wlrfx/scenefx): `umbrielfx`, Umbriel's scene graph and renderer, is a hard fork of SceneFX (MIT). Thank you for the foundation.
-- [niri](https://github.com/YaLTeR/niri): its scrolling layout and animations inspired ours. Thank you for showing how good they can feel.
+| Key | Action |
+|---|---|
+| `Mod+Return` / `Mod+P` | terminal (kitty) / launcher |
+| `Mod+Q` / `Mod+Shift+Q` | close window / close all other windows in tag |
+| `Mod+1..9` · `Mod+Shift+1..9` | switch tag · move window to tag |
+| `Mod+Ctrl+1..9` · `Mod+Ctrl+Shift+1..9` | swap tags · move window silently |
+| `Mod+0` / `Mod+Tab` | all windows (spread) / last tag |
+| `Mod+J`/`K` · `Mod+Shift+J`/`K` | focus cycle · swap (pushstack) |
+| `Mod+H`/`L` | master area smaller/larger |
+| `Alt+H`/`L`/`J`/`K` | move window / focus monitor |
+| `Mod+F` · `Mod+T` · `Mod+Shift+Space` | fullscreen · float · float |
+| `Mod+Ctrl+Shift+P` | sticky (follows active tag) |
+| `Mod+Shift+R` / `Mod+Shift+T` / `Mod+Alt+T` | screen record / trackpad / kitty opacity |
+| `Mod+G` / `Mod+Shift+G` | decrease / increase gaps |
+| `Mod+Shift+W` | loadouts (wallpaper) picker |
+| `Mod+KP_0` | toggle layout (scrolling ↔ master) |
+| `Mod+Shift+S` / `Mod+Ctrl+S` / `Mod+F2` | screenshot full / region / full |
+| `Mod+BackSpace` · `Mod+Shift+BackSpace` | lock · quit session |
+| `Mod+O` · `Mod+Space` · `Mod+W` | overview · scratchpad · tabs |
 
-Thank you to all their authors and contributors.
-
-## License
-
-MIT License. See [LICENSE](LICENSE) for details.
-
-## Star History
-
-<p align="center">
-  <a href="https://noctalia.dev/umbriel">
-    <img src="https://api.noctalia.dev/stars-animated/umbriel" alt="Star History" />
-  </a>
-</p>
+Media keys (volume, mic, brightness, media, mail) are routed through Noctalia
+so its OSDs show. Full list lives in `Configs/umbriel/config.toml` under
+`[keybinds]`.
