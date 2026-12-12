@@ -31,7 +31,6 @@ widget_order = [
     major_interval = 4
     visible = true
 
-    # frame
     [desktop_widgets.widget.desktop-widget-0000000000000001]
     box_height = 240.0
     box_width = 784.0
@@ -48,7 +47,6 @@ widget_order = [
         opacity = 0.82
         title = ""
 
-    # visualizer
     [desktop_widgets.widget.desktop-widget-0000000000000002]
     box_height = 128.0
     box_width = 224.0
@@ -57,7 +55,7 @@ widget_order = [
     output = "eDP-2"
     placement_height = 1200.0
     placement_width = 1920.0
-    rotation = 1.5708
+    rotation = 1.5707999467849731
     type = "audio_visualizer"
 
         [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
@@ -69,9 +67,8 @@ widget_order = [
         mirrored = true
         reversed = false
         show_wave = false
-        show_when_idle = false
+        show_when_idle = true
 
-    # lyrics
     [desktop_widgets.widget.desktop-widget-0000000000000003]
     box_height = 120.0
     box_width = 496.0
@@ -83,7 +80,6 @@ widget_order = [
     rotation = 0.0
     type = "noctalia/lyrics:desktop"
 
-    # media
     [desktop_widgets.widget.desktop-widget-0000000000000004]
     box_height = 224.0
     box_width = 128.0
@@ -103,7 +99,6 @@ widget_order = [
         layout = "vertical"
         shadow = false
 
-    # clock
     [desktop_widgets.widget.desktop-widget-0000000000000005]
     box_height = 96.0
     box_width = 244.0
@@ -121,7 +116,6 @@ widget_order = [
         color = "on_surface"
         shadow = false
 
-    # weather
     [desktop_widgets.widget.desktop-widget-0000000000000006]
     box_height = 96.0
     box_width = 244.0
@@ -148,12 +142,41 @@ address = "Nova Gorica, Slovenia"
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@X11-1", "lockscreen-login-box@eDP-2" ]
+widget_order = [ "lockscreen-login-box@X11-1", "lockscreen-login-box@eDP-2", "lockscreen-login-box@HDMI-A-1" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@X11-1"]
     box_height = 196.0
@@ -244,7 +267,7 @@ builtin = "Noctalia"
 community_palette = "Oxocarbon"
 mode = "dark"
 source = "wallpaper"
-wallpaper_scheme = "m3-monochrome"
+wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
     builtin_ids = [ "ghostty", "kitty", "umbriel" ]
@@ -257,24 +280,25 @@ transition = [ "crt", "diamond", "disc", "fade", "golden", "honeycomb", "melt", 
     recursive = true
 
     [wallpaper.default]
-    path = "/home/atego/Pictures/wallpaper/Night_Mount_Fuji.jpg"
+    path = "/home/atego/Pictures/wallpaper/Forest_Bridge.jpg"
 
     [wallpaper.last]
-    path = "/home/atego/Pictures/wallpaper/Night_Mount_Fuji.jpg"
+    path = "/home/atego/Pictures/wallpaper/Forest_Bridge.jpg"
 
     [wallpaper.monitors.X11-1]
     path = "/home/atego/Pictures/wallpaper/Gray Ink.jpeg"
 
     [wallpaper.monitors.eDP-2]
-    path = "/home/atego/Pictures/wallpaper/Night_Mount_Fuji.jpg"
+    path = "/home/atego/Pictures/wallpaper/Forest_Bridge.jpg"
 
 [widget.clock.actions]
 middle = "desktop-widgets-toggle"
 
 [widget.media]
-art_size = 32
+album_art_only = true
+art_size = 24
 hide_artist = true
-hide_when_no_media = true
+rotate_album_art = true
 title_scroll = "on_hover"
 
     [widget.media.actions]
