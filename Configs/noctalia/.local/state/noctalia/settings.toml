@@ -1,0 +1,288 @@
+config_version = 20
+
+[audio]
+enable_overdrive = true
+
+[bar.default]
+background_opacity = 0.8499999810010195
+end = [ "media", "network", "bluetooth", "volume", "brightness", "battery", "session" ]
+start = [ "wallpaper", "workspaces" ]
+
+[brightness]
+minimum_brightness = 0.04999999888241291
+sync_all_monitors = true
+
+[control_center.calendar]
+show_events_card = false
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [
+    "desktop-widget-0000000000000001",
+    "desktop-widget-0000000000000002",
+    "desktop-widget-0000000000000003",
+    "desktop-widget-0000000000000004",
+    "desktop-widget-0000000000000005",
+    "desktop-widget-0000000000000006"
+]
+
+    [desktop_widgets.grid]
+    cell_size = 8
+    major_interval = 4
+    visible = true
+
+    # frame
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 240.0
+    box_width = 784.0
+    cx = 960.0
+    cy = 1056.0
+    output = "eDP-2"
+    placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "label"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background_color = "surface_container"
+        opacity = 0.82
+        title = ""
+
+    # visualizer
+    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    box_height = 128.0
+    box_width = 224.0
+    cx = 640.0
+    cy = 1056.0
+    output = "eDP-2"
+    placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 1.5708
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+        background = true
+        bands = 32
+        centered = true
+        color_1 = "primary"
+        color_2 = "tertiary"
+        mirrored = true
+        reversed = false
+        show_wave = false
+        show_when_idle = false
+
+    # lyrics
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 120.0
+    box_width = 496.0
+    cx = 960.0
+    cy = 1108.0
+    output = "eDP-2"
+    placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "noctalia/lyrics:desktop"
+
+    # media
+    [desktop_widgets.widget.desktop-widget-0000000000000004]
+    box_height = 224.0
+    box_width = 128.0
+    cx = 1280.0
+    cy = 1056.0
+    output = "eDP-2"
+    placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "media_player"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
+        album_art_background = true
+        album_art_blur = 24
+        audio_visualizer = false
+        background = true
+        layout = "vertical"
+        shadow = false
+
+    # clock
+    [desktop_widgets.widget.desktop-widget-0000000000000005]
+    box_height = 96.0
+    box_width = 244.0
+    cx = 834.0
+    cy = 992.0
+    output = "eDP-2"
+    placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000005.settings]
+        center_text = true
+        clock_style = "digital"
+        color = "on_surface"
+        shadow = false
+
+    # weather
+    [desktop_widgets.widget.desktop-widget-0000000000000006]
+    box_height = 96.0
+    box_width = 244.0
+    cx = 1086.0
+    cy = 992.0
+    output = "eDP-2"
+    placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "weather"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000006.settings]
+        color = "secondary"
+        shadow = false
+
+[dock]
+active_opacity = 0.8499999810010195
+background_opacity = 0.8499999810010195
+inactive_opacity = 0.8499999810010195
+
+[location]
+address = "Nova Gorica, Slovenia"
+
+[lockscreen_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "lockscreen-login-box@X11-1", "lockscreen-login-box@eDP-2" ]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@X11-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0003051757812
+    cy = 1007.5770874023438
+    output = "X11-1"
+    placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@X11-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 1018.0
+    output = "eDP-2"
+    placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+[nightlight]
+enabled = true
+force = true
+temperature_night = 4600
+
+[notification]
+background_opacity = 0.9999999776482582
+history_retention_hours = 3
+
+[osd]
+background_opacity = 0.8499999810010195
+
+[plugin_settings."yuuto/calculator"]
+angle_unit = "deg"
+precision = 4
+
+[plugins]
+enabled = [ "yuuto/calculator", "noctalia/lyrics" ]
+
+[shell]
+settings_window_translucent = true
+umbriel_audio_provider_enabled = true
+
+    [shell.shadow]
+    direction = "down_right"
+
+[theme]
+builtin = "Noctalia"
+community_palette = "Oxocarbon"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-monochrome"
+
+    [theme.templates]
+    builtin_ids = [ "ghostty", "kitty", "umbriel" ]
+
+[wallpaper]
+directory = "/home/atego/Pictures/wallpaper"
+transition = [ "crt", "diamond", "disc", "fade", "golden", "honeycomb", "melt", "pixel", "stripes", "vortex", "wipe", "zoom" ]
+
+    [wallpaper.automation]
+    recursive = true
+
+    [wallpaper.default]
+    path = "/home/atego/Pictures/wallpaper/Night_Mount_Fuji.jpg"
+
+    [wallpaper.last]
+    path = "/home/atego/Pictures/wallpaper/Night_Mount_Fuji.jpg"
+
+    [wallpaper.monitors.X11-1]
+    path = "/home/atego/Pictures/wallpaper/Gray Ink.jpeg"
+
+    [wallpaper.monitors.eDP-2]
+    path = "/home/atego/Pictures/wallpaper/Night_Mount_Fuji.jpg"
+
+[widget.clock.actions]
+middle = "desktop-widgets-toggle"
+
+[widget.media]
+art_size = 32
+hide_artist = true
+hide_when_no_media = true
+title_scroll = "on_hover"
+
+    [widget.media.actions]
+    middle = "exec kitty rmpc"
+
+[widget.network.actions]
+middle = "exec kitty nmtui"
+
+[widget.wallpaper.actions]
+middle = "annotate"
+right = "wallpaper-random"
