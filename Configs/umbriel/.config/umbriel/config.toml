@@ -80,11 +80,15 @@ xwayland_primary_output = "eDP-2"
 # Blur uses a smaller radius than the built-in default.
 # https://docs.noctalia.dev/umbriel/appearance/
 #
-# Tags like dwm: nine fixed named workspaces homed on the laptop panel, so
-# every tag always exists (even empty) and Mod+9 works from any state.
+# Tags like dwm: nine fixed workspaces on EACH monitor, so every tag always
+# exists (even empty), Mod+9 works from any state, and Mod+N acts on the
+# monitor under the pointer instead of jumping to the other screen.
 # Adjust the connector name if it changes (`umbriel outputs`).
 [output.eDP-2]
-workspaces = "global" # only named workspaces, created on demand — unused tags disappear
+workspaces = 9
+
+[output.HDMI-A-1]
+workspaces = 9
 
 [appearance]
 border_width = 0 # no window borders
@@ -253,46 +257,46 @@ numlock_toggle = true
 "Mod+Shift+BackSpace" = "session-quit"                                                                           # dwm Mod+Shift+BackSpace: quit dwm
 "Mod+Ctrl+X" = { action = "spawn noctalia msg templates-apply", repeat = false }                                 # dwm Mod+Ctrl+X: refresh xrdb colours -> re-apply palette
 
-# Tags / workspaces — dwm TAGKEYS. Tags are named workspaces created on demand
-# (`--create`), so every tag works from any state (Mod+9 included) but unused
-# tags disappear again, keeping the bar clean.
-"Mod+1" = "workspace-switch 1 --create"
-"Mod+2" = "workspace-switch 2 --create"
-"Mod+3" = "workspace-switch 3 --create"
-"Mod+4" = "workspace-switch 4 --create"
-"Mod+5" = "workspace-switch 5 --create"
-"Mod+6" = "workspace-switch 6 --create"
-"Mod+7" = "workspace-switch 7 --create"
-"Mod+8" = "workspace-switch 8 --create"
-"Mod+9" = "workspace-switch 9 --create"
-"Mod+Shift+1" = "window-move-to-workspace 1 --create"
-"Mod+Shift+2" = "window-move-to-workspace 2 --create"
-"Mod+Shift+3" = "window-move-to-workspace 3 --create"
-"Mod+Shift+4" = "window-move-to-workspace 4 --create"
-"Mod+Shift+5" = "window-move-to-workspace 5 --create"
-"Mod+Shift+6" = "window-move-to-workspace 6 --create"
-"Mod+Shift+7" = "window-move-to-workspace 7 --create"
-"Mod+Shift+8" = "window-move-to-workspace 8 --create"
-"Mod+Shift+9" = "window-move-to-workspace 9 --create"
+# Tags / workspaces — dwm TAGKEYS. Tags are fixed positions (1-9) on EACH
+# monitor, so every tag always exists and Mod+N acts on the monitor under the
+# pointer (no jumping to the other screen).
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
 # dwm's Ctrl/Shift+Ctrl rows map to the closest equivalent:
-"Mod+Ctrl+1" = "workspace-swap 1"                                 # dwm toggleview: swap this workspace's windows with tag 1
-"Mod+Ctrl+2" = "workspace-swap 2"
-"Mod+Ctrl+3" = "workspace-swap 3"
-"Mod+Ctrl+4" = "workspace-swap 4"
-"Mod+Ctrl+5" = "workspace-swap 5"
-"Mod+Ctrl+6" = "workspace-swap 6"
-"Mod+Ctrl+7" = "workspace-swap 7"
-"Mod+Ctrl+8" = "workspace-swap 8"
-"Mod+Ctrl+9" = "workspace-swap 9"
-"Mod+Ctrl+Shift+1" = "window-move-to-workspace-silent 1 --create" # dwm toggletag: move window without following
-"Mod+Ctrl+Shift+2" = "window-move-to-workspace-silent 2 --create"
-"Mod+Ctrl+Shift+3" = "window-move-to-workspace-silent 3 --create"
-"Mod+Ctrl+Shift+4" = "window-move-to-workspace-silent 4 --create"
-"Mod+Ctrl+Shift+5" = "window-move-to-workspace-silent 5 --create"
-"Mod+Ctrl+Shift+6" = "window-move-to-workspace-silent 6 --create"
-"Mod+Ctrl+Shift+7" = "window-move-to-workspace-silent 7 --create"
-"Mod+Ctrl+Shift+8" = "window-move-to-workspace-silent 8 --create"
-"Mod+Ctrl+Shift+9" = "window-move-to-workspace-silent 9 --create"
+"Mod+Ctrl+1" = "workspace-swap --index 1"                            # dwm toggleview: swap this workspace's windows with tag 1
+"Mod+Ctrl+2" = "workspace-swap --index 2"
+"Mod+Ctrl+3" = "workspace-swap --index 3"
+"Mod+Ctrl+4" = "workspace-swap --index 4"
+"Mod+Ctrl+5" = "workspace-swap --index 5"
+"Mod+Ctrl+6" = "workspace-swap --index 6"
+"Mod+Ctrl+7" = "workspace-swap --index 7"
+"Mod+Ctrl+8" = "workspace-swap --index 8"
+"Mod+Ctrl+9" = "workspace-swap --index 9"
+"Mod+Ctrl+Shift+1" = "window-move-to-workspace-silent --index 1"     # dwm toggletag: move window without following
+"Mod+Ctrl+Shift+2" = "window-move-to-workspace-silent --index 2"
+"Mod+Ctrl+Shift+3" = "window-move-to-workspace-silent --index 3"
+"Mod+Ctrl+Shift+4" = "window-move-to-workspace-silent --index 4"
+"Mod+Ctrl+Shift+5" = "window-move-to-workspace-silent --index 5"
+"Mod+Ctrl+Shift+6" = "window-move-to-workspace-silent --index 6"
+"Mod+Ctrl+Shift+7" = "window-move-to-workspace-silent --index 7"
+"Mod+Ctrl+Shift+8" = "window-move-to-workspace-silent --index 8"
+"Mod+Ctrl+Shift+9" = "window-move-to-workspace-silent --index 9"
 "Mod+0" = { action = "overview-toggle spread", repeat = false }   # dwm Mod+0: view all tags -> window spread
 "Mod+Tab" = "workspace-focus-last"                                # dwm Mod+Tab: swap between last 2 visited
 
