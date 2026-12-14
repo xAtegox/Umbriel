@@ -237,7 +237,6 @@ widget_order = [ "lockscreen-login-box@X11-1", "lockscreen-login-box@eDP-2", "lo
         show_weather = true
 
 [nightlight]
-enabled = true
 force = true
 temperature_night = 4600
 
@@ -267,7 +266,7 @@ builtin = "Noctalia"
 community_palette = "Oxocarbon"
 mode = "dark"
 source = "wallpaper"
-wallpaper_scheme = "m3-tonal-spot"
+wallpaper_scheme = "m3-monochrome"
 
     [theme.templates]
     builtin_ids = [ "ghostty", "kitty", "umbriel" ]
@@ -280,16 +279,22 @@ transition = [ "crt", "diamond", "disc", "fade", "golden", "honeycomb", "melt", 
     recursive = true
 
     [wallpaper.default]
-    path = "/home/atego/Pictures/wallpaper/Forest_Bridge.jpg"
+    path = "/home/atego/Pictures/wallpaper/Next_Heir.jpg"
 
     [wallpaper.last]
-    path = "/home/atego/Pictures/wallpaper/Forest_Bridge.jpg"
+    path = "/home/atego/Pictures/wallpaper/Next_Heir.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/atego/Pictures/wallpaper/budha-birds.jpg"
 
     [wallpaper.monitors.X11-1]
     path = "/home/atego/Pictures/wallpaper/Gray Ink.jpeg"
 
     [wallpaper.monitors.eDP-2]
-    path = "/home/atego/Pictures/wallpaper/Forest_Bridge.jpg"
+    path = "/home/atego/Pictures/wallpaper/Next_Heir.jpg"
+
+[widget.bluetooth.actions]
+middle = "exec kitty bluetui"
 
 [widget.clock.actions]
 middle = "desktop-widgets-toggle"
@@ -306,6 +311,9 @@ title_scroll = "on_hover"
 
 [widget.network.actions]
 middle = "exec kitty nmtui"
+
+[widget.volume.actions]
+middle = "exec pavucontrol"
 
 [widget.wallpaper.actions]
 middle = "annotate"

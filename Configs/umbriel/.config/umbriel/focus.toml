@@ -1,2 +1,4 @@
+# Focus-follows-mouse default. Mod+Ctrl+Shift+F flips this file (sloppy <-> off)
+# and reloads Umbriel, so the toggle works reliably at runtime.
 [input.focus]
 follows_mouse = "sloppy"

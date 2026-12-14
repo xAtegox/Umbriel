@@ -242,7 +242,7 @@ numlock_toggle = true
 "Mod+Shift+Q" = { action = "spawn ~/.config/scripts/system/close-others-wayland", repeat = false }               # dwm Mod+Shift+Q: kill all OTHER windows in this tag
 "Mod+B" = { action = "spawn helium-browser", repeat = false }                                                    # dwm Mod+B: browser
 "Mod+D" = { action = "spawn kitty -e concord", repeat = false }                                                  # dwm Mod+D: discord (concord)
-"Mod+Shift+D" = { action = "spawn vesktop", repeat = false }                                                     # dwm Mod+Shift+D: vesktop
+"Mod+Shift+D" = { action = "spawn vesktop & sleep 5 && mpd-discord-rpc", repeat = false }                        # dwm Mod+Shift+D: vesktop (background), then mpd-discord-rpc after 5s
 "Mod+E" = { action = "spawn ~/.config/scripts/system/emacs-client-float", repeat = false }                       # dwm Mod+E: bigger floating emacs client
 "Mod+Shift+F" = { action = "spawn luciole", repeat = false }                                                     # dwm Mod+Shift+F: file browser
 "Mod+Shift+R" = { action = "spawn ~/.config/scripts/audio-video/screenrecord-wayland toggle", repeat = false }   # dwm Mod+Shift+R: screen record (wayland)
@@ -278,7 +278,7 @@ numlock_toggle = true
 "Mod+Shift+8" = "window-move-to-workspace --index 8"
 "Mod+Shift+9" = "window-move-to-workspace --index 9"
 # dwm's Ctrl/Shift+Ctrl rows map to the closest equivalent:
-"Mod+Ctrl+1" = "workspace-swap --index 1"                            # dwm toggleview: swap this workspace's windows with tag 1
+"Mod+Ctrl+1" = "workspace-swap --index 1"                        # dwm toggleview: swap this workspace's windows with tag 1
 "Mod+Ctrl+2" = "workspace-swap --index 2"
 "Mod+Ctrl+3" = "workspace-swap --index 3"
 "Mod+Ctrl+4" = "workspace-swap --index 4"
@@ -287,7 +287,7 @@ numlock_toggle = true
 "Mod+Ctrl+7" = "workspace-swap --index 7"
 "Mod+Ctrl+8" = "workspace-swap --index 8"
 "Mod+Ctrl+9" = "workspace-swap --index 9"
-"Mod+Ctrl+Shift+1" = "window-move-to-workspace-silent --index 1"     # dwm toggletag: move window without following
+"Mod+Ctrl+Shift+1" = "window-move-to-workspace-silent --index 1" # dwm toggletag: move window without following
 "Mod+Ctrl+Shift+2" = "window-move-to-workspace-silent --index 2"
 "Mod+Ctrl+Shift+3" = "window-move-to-workspace-silent --index 3"
 "Mod+Ctrl+Shift+4" = "window-move-to-workspace-silent --index 4"
@@ -296,8 +296,8 @@ numlock_toggle = true
 "Mod+Ctrl+Shift+7" = "window-move-to-workspace-silent --index 7"
 "Mod+Ctrl+Shift+8" = "window-move-to-workspace-silent --index 8"
 "Mod+Ctrl+Shift+9" = "window-move-to-workspace-silent --index 9"
-"Mod+0" = { action = "overview-toggle spread", repeat = false }   # dwm Mod+0: view all tags -> window spread
-"Mod+Tab" = "workspace-focus-last"                                # dwm Mod+Tab: swap between last 2 visited
+"Mod+0" = { action = "overview-toggle spread", repeat = false }  # dwm Mod+0: view all tags -> window spread
+"Mod+Tab" = "workspace-focus-last"                               # dwm Mod+Tab: swap between last 2 visited
 
 # Focus and movement — like dwm, J/K cycle focus (STACKKEYS), H/L resize master
 "Mod+J" = "window-focus-next"                        # dwm Mod+J: focusstack +1
