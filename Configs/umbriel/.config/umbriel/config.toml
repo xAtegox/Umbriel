@@ -83,11 +83,17 @@ lid_open = "umbriel msg output-enable eDP-2"
 # exists (even empty), Mod+9 works from any state, and Mod+N acts on the
 # monitor under the pointer instead of jumping to the other screen.
 # Adjust the connector name if it changes (`umbriel outputs`).
+# Laptop panel on the left, external HDMI to its right. Without an explicit
+# position Umbriel auto-places outputs left to right in its internal order,
+# which put the HDMI to the left of the laptop. eDP-2 is 1920 logical units
+# wide at scale 1.0, so the HDMI starts at x = 1920.
 [output.eDP-2]
 workspaces = 9
+position = [0, 0]
 
 [output.HDMI-A-1]
 workspaces = 9
+position = [1920, 0]
 
 [appearance]
 border_width = 0 # no window borders

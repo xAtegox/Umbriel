@@ -19,6 +19,9 @@ started = [
     "$HOME/.config/scripts/images-photos-wallpapers/loadouts-wayland --restore",
     "$HOME/.config/scripts/system/trackpad-toggle-wayland --restore",
     "noctalia msg templates-apply",
+    # Mirror desktop widgets onto every connected monitor (scaled per monitor);
+    # leaves settings.toml untouched when only the base monitor is present.
+    "$HOME/.config/scripts/system/noctalia-desktop-widgets-per-monitor",
 ]
 
 # Screenshots go to ~/Screenshots (like the old dwm scripts), not ~/Pictures.
