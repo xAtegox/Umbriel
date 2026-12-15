@@ -36,8 +36,9 @@ hide_when_empty = true
 #   - umbriel: tabs, title bars, overview, borders follow the wallpaper
 #   - kitty: bar background/foreground/accent (kitty-bar.conf), ANSI 16 stays
 #     pywal (wal colors-kitty.conf loads first in kitty.conf)
-#   - emacs: noctalia-theme (bar colors); its 16 ANSI come from pywal via the
-#     emacs-apply-noctalia post_hook
+#   - emacs: noctalia-theme (bar colors) with 16 ANSI from pywal, but when the
+#     palette source is the custom "Pywal" palette the emacs-apply-noctalia
+#     post_hook loads the original pywal scheme (ewal-doom-one) instead
 [theme.templates]
 enable_builtin_templates = true
 builtin_ids = ["umbriel"]
