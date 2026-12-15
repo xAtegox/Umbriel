@@ -811,7 +811,7 @@ namespace umbriel {
     m_workspace->syncFloatingStack(this);
   }
 
-  void View::setFloating(bool floating, bool focus, TilePlacement placement) {
+  void View::setFloating(bool floating, bool focus, TilePlacement placement, FloatOrigin origin) {
     if (!floating
         && placement == TilePlacement::Layout
         && m_workspace != nullptr
@@ -873,6 +873,16 @@ namespace umbriel {
 
     if (floating) {
       auto [keepWidth, keepHeight] = floatingRestoreSize();
+      if (origin == FloatOrigin::KeepSlot) {
+        // A pointer resize starts from the size the window has now, not the
+        // remembered size of an earlier float episode: dwm's auto-float keeps
+        // the tile's geometry and resizes from there.
+        const ClientSize current = currentSize();
+        if (current.width > 0 && current.height > 0) {
+          keepWidth = current.width;
+          keepHeight = current.height;
+        }
+      }
       // Where the layout puts the tile, read before it leaves the layout. The drawn node lags behind a pending arrange
       // (after a move to another output it is still on the old one), so placing from it would depend on frame timing.
       wlr_box slot{.x = layoutTargetX(), .y = layoutTargetY(), .width = 0, .height = 0};
@@ -946,7 +956,11 @@ namespace umbriel {
         }
       }
       if (!usedPendingPosition) {
-        if (const auto restored = m_floating.restoredOrigin(usable)) {
+        if (origin == FloatOrigin::KeepSlot) {
+          // Keep the tile's origin so the resize grab takes over in place.
+          floatX = keepX;
+          floatY = keepY;
+        } else if (const auto restored = m_floating.restoredOrigin(usable)) {
           floatX = restored->x;
           floatY = restored->y;
         }
@@ -1040,6 +1054,15 @@ namespace umbriel {
       }
     }
     refreshStateRuleEffects();
+  }
+
+  void View::floatForResize() {
+    if (!m_tiled) {
+      return;
+    }
+    // Dwm's resizemouse floats the window where it is and starts dragging its
+    // bottom-right corner; KeepSlot skips the float toggle's cascade offset.
+    setFloating(true, false, TilePlacement::Layout, FloatOrigin::KeepSlot);
   }
 
   void View::setFullscreen(bool fullscreen, FullscreenExitLayout exitLayout, bool reveal) {

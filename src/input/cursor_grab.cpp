@@ -81,6 +81,7 @@ namespace umbriel {
 
   using cursor_detail::kDoubleClickMsec;
   using cursor_detail::kDoubleClickSlop;
+  using cursor_detail::kResizeStartSlop;
 
   bool Cursor::isPassthrough() const { return std::holds_alternative<PassthroughGrab>(m_grab); }
 
@@ -231,6 +232,45 @@ namespace umbriel {
     } else {
       resetMode();
     }
+  }
+
+  bool Cursor::warpToBottomRight(View* view) {
+    if (view == nullptr) {
+      return false;
+    }
+    // Dwm warps the pointer to (w + bw - 1, h + bh - 1) before resizing, so the
+    // drag grips the corner however far from it the press landed.
+    const wlr_box& presented = view->presentedBox();
+    if (presented.width <= 0 || presented.height <= 0) {
+      return false;
+    }
+    warpTo(view->layoutX() + presented.width - 1, view->layoutY() + presented.height - 1, false);
+    return true;
+  }
+
+  bool Cursor::beginDwmResize(View* view, uint32_t button) {
+    if (view == nullptr || !view->mapped() || button == 0) {
+      return false;
+    }
+    // dwm's resizemouse does nothing for a fullscreen window.
+    if (view->scheduledFullscreen() || view->currentFullscreen()) {
+      return false;
+    }
+    // Dwm auto-floats a tiled window and resizes it as a float. A window the
+    // float cannot detach (a stacking layout owns its windows as floats) stays
+    // put instead of resizing as a tile.
+    if (view->tiled()) {
+      view->floatForResize();
+      if (view->tiled()) {
+        refreshInteractiveCursor();
+        return false;
+      }
+    }
+    if (!warpToBottomRight(view)) {
+      refreshInteractiveCursor();
+      return false;
+    }
+    return beginResize(view, WLR_EDGE_RIGHT | WLR_EDGE_BOTTOM, button);
   }
 
   bool Cursor::beginResize(View* view, uint32_t edges, uint32_t button, bool edgeDrag) {
@@ -395,14 +435,16 @@ namespace umbriel {
       resetMode();
       return;
     }
-    if (std::abs(nextX - pending->startX) <= kDoubleClickSlop
-        && std::abs(nextY - pending->startY) <= kDoubleClickSlop) {
+    const double slop = pending->immediate ? kResizeStartSlop : kDoubleClickSlop;
+    if (std::abs(nextX - pending->startX) <= slop && std::abs(nextY - pending->startY) <= slop) {
       return;
     }
     const PendingResizeGrab grab = *pending;
     // A drag is not a double-click's first press.
     m_lastModRightClick = ModRightClick{};
-    beginResize(grab.view, grab.edges, grab.button);
+    // The deferred press only existed to preserve the double-click toggle; now
+    // that it is a drag, take the same dwm-style corner grab as an immediate one.
+    beginDwmResize(grab.view, grab.button);
   }
 
   void Cursor::processMove() {

@@ -109,12 +109,11 @@ namespace umbriel {
       double lastX = 0;
       double lastY = 0;
     };
-    // A Mod+right-click awaiting enough pointer motion to become a resize. The
-    // real grab would drop the maximize bookkeeping the double-click toggle
-    // restores from (scrolling clears the saved width fraction at grab start);
-    // as a grab state the press still sits behind the release, swallow,
-    // isPassthrough() and reset paths. The edges are the press point's, since
-    // the thirds zones make them position-sensitive.
+    // A Mod+right-click awaiting pointer motion to become a resize. The real
+    // grab would drop the maximize bookkeeping the double-click toggle restores
+    // from (scrolling clears the saved width fraction at grab start); as a grab
+    // state the press still sits behind the release, swallow, isPassthrough()
+    // and reset paths.
     struct PendingResizeGrab {
       View* view = nullptr;
       uint32_t button = 0;
@@ -125,6 +124,10 @@ namespace umbriel {
       // (a floating press keeps nullptr: its edges are plain flags).
       Workspace* workspace = nullptr;
       Layout* layout = nullptr;
+      // A press with no double-click gesture to wait out. The pointer already
+      // sits on the bottom-right corner, so motion past a tiny slop promotes
+      // it. A double-click press leaves it false and waits out the click slop.
+      bool immediate = false;
     };
     using GrabState =
         std::variant<PassthroughGrab, MoveGrab, FloatingResizeGrab, TiledResizeGrab, PendingResizeGrab, ScrollDragGrab>;
@@ -391,6 +394,12 @@ namespace umbriel {
     bool isModRightDoubleClick(uint32_t timeMsec, const View* view) const;
     // Record a Mod+right-click as the pair's first press.
     void recordModRightClick(uint32_t timeMsec, View* view);
+    // Warp the pointer to the content's bottom-right corner, dwm's resize grip.
+    bool warpToBottomRight(View* view);
+    // Start a dwm-style Mod+right resize: auto-float a tiled window in place,
+    // warp the pointer to the window's bottom-right corner, then resize from
+    // that corner. Fullscreen windows are left alone, as in dwm.
+    bool beginDwmResize(View* view, uint32_t button);
     // Promote a deferred Mod+right resize to a real grab once the pointer is
     // about to leave the click's slop. Runs before the cursor moves so the grab
     // starts at the press-side position: beginResize derives its resize edges

@@ -544,8 +544,19 @@ namespace umbriel {
     // `Detached` re-tiles without inserting into the layout, for a caller that
     // places the window itself (an interactive drag drops it at its own target).
     enum class TilePlacement : uint8_t { Layout, Detached };
-    void setFloating(bool floating, bool focus = true, TilePlacement placement = TilePlacement::Layout);
+    // Where a newly floating window lands. `Cascade` is a normal float toggle:
+    // the remembered origin, or a step down and right from the tile. `KeepSlot`
+    // is a pointer resize taking over: it keeps the tile's origin and size so
+    // the grab starts exactly where the window sits (dwm's auto-float).
+    enum class FloatOrigin : uint8_t { Cascade, KeepSlot };
+    void setFloating(
+        bool floating, bool focus = true, TilePlacement placement = TilePlacement::Layout,
+        FloatOrigin origin = FloatOrigin::Cascade
+    );
     void toggleFloating(bool focus = true);
+    // Float a tiled window in place for a Mod+right resize. The caller checks
+    // that it left the layout; a stacking layout owns its windows as floats.
+    void floatForResize();
     void floatForStackingLayout();
     void adoptStackingLayoutFloat();
     void togglePinned();

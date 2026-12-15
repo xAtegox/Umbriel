@@ -328,7 +328,11 @@ namespace umbriel {
       return;
     }
     if (const auto* pending = std::get_if<PendingResizeGrab>(&m_grab)) {
-      revealClickedTile(pending->view);
+      // A plain click with no double-click gesture leaves the layout as it was;
+      // only the deferred double-click press reveals the tile it landed on.
+      if (!pending->immediate) {
+        revealClickedTile(pending->view);
+      }
       // A deferred Mod+right resize that never left the click's slop ends as
       // a plain click. Its press reached no client, so swallow the release
       // too rather than deliver an unmatched one; the click pair stays
@@ -445,7 +449,26 @@ namespace umbriel {
     }
     m_server->focusView(view, FocusReason::Grab);
     if (config().input.modRightDoubleClick == ModRightDoubleClick::None) {
-      beginResize(view, view->tiled() ? 0 : floatResizeEdges(view), button);
+      // dwm's Mod+right: warp to the bottom-right corner now, and float a tiled
+      // window only once the drag starts, so a plain click keeps the layout.
+      if (!view->tiled() || view->scheduledFullscreen() || view->currentFullscreen()) {
+        beginDwmResize(view, button);
+        return true;
+      }
+      if (warpToBottomRight(view)) {
+        m_grab = PendingResizeGrab{
+            .view = view,
+            .button = button,
+            .startX = m_cursor->x,
+            .startY = m_cursor->y,
+            .edges = WLR_EDGE_RIGHT | WLR_EDGE_BOTTOM,
+            .workspace = nullptr,
+            .layout = nullptr,
+            .immediate = true,
+        };
+        m_grabButton = button;
+        updateInteractiveCursor(view);
+      }
       return true;
     }
     // A second Mod+right-click on the same window within the double-click
@@ -465,24 +488,19 @@ namespace umbriel {
     }
     recordModRightClick(timeMsec, view);
     // Defer the grab until the pointer leaves the slop: a grab would drop the
-    // maximize state the second click reads. Edges are snapshotted at the
-    // press point; a press proposing none is a plain click.
-    const uint32_t edges = view->tiled() ? tiledResizeEdges(view, m_cursor->x, m_cursor->y) : floatResizeEdges(view);
-    if (edges != 0) {
-      m_grab = PendingResizeGrab{
-          .view = view,
-          .button = button,
-          .startX = m_cursor->x,
-          .startY = m_cursor->y,
-          .edges = edges,
-          .workspace = view->tiled() ? view->workspace() : nullptr,
-          .layout = view->tiled() && view->workspace() != nullptr ? &view->workspace()->layout() : nullptr,
-      };
-      m_grabButton = button;
-      updateInteractiveCursor(view);
-    } else if (view->tiled()) {
-      revealClickedTile(view);
-    }
+    // maximize state the second click reads. The drag is always the dwm corner
+    // resize, so there are no position-sensitive edges to snapshot.
+    m_grab = PendingResizeGrab{
+        .view = view,
+        .button = button,
+        .startX = m_cursor->x,
+        .startY = m_cursor->y,
+        .edges = WLR_EDGE_RIGHT | WLR_EDGE_BOTTOM,
+        .workspace = nullptr,
+        .layout = nullptr,
+    };
+    m_grabButton = button;
+    updateInteractiveCursor(view);
     return true;
   }
 

@@ -20,6 +20,10 @@ namespace umbriel {
     // inside it a press may still pair up, so no grab may run and drop the layout's maximize bookkeeping.
     inline constexpr uint32_t kDoubleClickMsec = 300;
     inline constexpr double kDoubleClickSlop = 8.0;
+    // Movement before an immediate Mod+right press (one with no double-click
+    // gesture to preserve) becomes a resize, so a jittery or zero-delta motion
+    // event cannot float a tile the user only clicked.
+    inline constexpr double kResizeStartSlop = 2.0;
 
     // Panels (top/overlay) keep working inside the overview; background and bottom layers belong to its backdrop.
     bool overviewPassthroughLayer(const LayerSurface* layer);
