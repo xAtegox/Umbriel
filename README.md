@@ -64,13 +64,16 @@ umbriel config validate   # check edits
 - **Loadouts**: the Noctalia `wallpaper_changed` hook runs
   `loadouts-wayland --apply` so each wallpaper applies its matching loadout
   (banner, fastfetch, keyboard, wal colors).
-- **Palette source = pywal**: `noctalia-pywal-palette` turns
-  `~/.cache/wal/colors.json` into a Noctalia custom palette
-  (`~/.config/noctalia/palettes/Pywal.json`) and the loadouts pipeline re-runs
-  it on every wallpaper/theme change. Pick it in **Settings → Appearance →
+- **Palette source = pywal (4 backends)**: `noctalia-pywal-palette` builds a
+  Noctalia custom palette per pywal backend from the current wallpaper —
+  `wal` → "Pywal", `colorthief` → "Pywal Colorthief", `colorz` → "Pywal
+  Colorz", `haishoku` → "Pywal Haishoku" (`~/.config/noctalia/palettes/*.json`,
+  all `base = "Pywal"` so the picker groups them). The loadouts pipeline re-runs
+  it on every wallpaper/theme change; each backend runs in a throwaway cache so
+  the real `~/.cache/wal` is untouched. Pick one in **Settings → Appearance →
   Theme → Palette Source: Custom → "Pywal"**. It never switches the source on
-  its own, so Wallpaper/Community/Built-In still work normally.
-  `noctalia-pywal-palette --enable` / `--disable` toggle generation + switch.
+  its own, so Wallpaper/Community/Built-In still work. `--enable` / `--disable`
+  toggle generation + switch.
 - **Emacs theme mode**: on Wayland the `emacs-apply-noctalia` post-hook follows
   the active palette — custom "Pywal" → the original pywal scheme
   (`ewal-doom-one`); anything else → the Noctalia bar theme (with pywal ANSI).
