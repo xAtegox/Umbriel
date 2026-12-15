@@ -12,8 +12,11 @@ start = [ "wallpaper", "workspaces" ]
 minimum_brightness = 0.04999999888241291
 sync_all_monitors = true
 
-[control_center.calendar]
-show_events_card = false
+[control_center]
+width = 670
+
+    [control_center.calendar]
+    show_events_card = false
 
 [desktop_widgets]
 schema_version = 2
@@ -53,6 +56,22 @@ widget_order = [
         opacity = 0.82
         title = ""
 
+    [desktop_widgets.widget."desktop-widget-0000000000000001@HDMI-A-1"]
+    box_height = 216.0
+    box_width = 784.0
+    cx = 960.0
+    cy = 950.4
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "label"
+
+        [desktop_widgets.widget."desktop-widget-0000000000000001@HDMI-A-1".settings]
+        background_color = "surface_container"
+        opacity = 0.82
+        title = ""
+
     [desktop_widgets.widget.desktop-widget-0000000000000002]
     box_height = 128.0
     box_width = 224.0
@@ -75,6 +94,28 @@ widget_order = [
         show_wave = false
         show_when_idle = true
 
+    [desktop_widgets.widget."desktop-widget-0000000000000002@HDMI-A-1"]
+    box_height = 115.2
+    box_width = 224.0
+    cx = 640.0
+    cy = 950.4
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 1.5707999467849731
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget."desktop-widget-0000000000000002@HDMI-A-1".settings]
+        background = true
+        bands = 32
+        centered = true
+        color_1 = "primary"
+        color_2 = "tertiary"
+        mirrored = true
+        reversed = false
+        show_wave = false
+        show_when_idle = true
+
     [desktop_widgets.widget.desktop-widget-0000000000000003]
     box_height = 120.0
     box_width = 496.0
@@ -82,6 +123,17 @@ widget_order = [
     cy = 1108.0
     output = "eDP-2"
     placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "noctalia/lyrics:desktop"
+
+    [desktop_widgets.widget."desktop-widget-0000000000000003@HDMI-A-1"]
+    box_height = 108.0
+    box_width = 496.0
+    cx = 960.0
+    cy = 997.2
+    output = "HDMI-A-1"
+    placement_height = 1080.0
     placement_width = 1920.0
     rotation = 0.0
     type = "noctalia/lyrics:desktop"
@@ -98,6 +150,25 @@ widget_order = [
     type = "media_player"
 
         [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
+        album_art_background = true
+        album_art_blur = 24
+        audio_visualizer = false
+        background = true
+        layout = "vertical"
+        shadow = false
+
+    [desktop_widgets.widget."desktop-widget-0000000000000004@HDMI-A-1"]
+    box_height = 201.6
+    box_width = 128.0
+    cx = 1280.0
+    cy = 950.4
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "media_player"
+
+        [desktop_widgets.widget."desktop-widget-0000000000000004@HDMI-A-1".settings]
         album_art_background = true
         album_art_blur = 24
         audio_visualizer = false
@@ -122,89 +193,6 @@ widget_order = [
         color = "on_surface"
         shadow = false
 
-    [desktop_widgets.widget.desktop-widget-0000000000000006]
-    box_height = 96.0
-    box_width = 244.0
-    cx = 1086.0
-    cy = 992.0
-    output = "eDP-2"
-    placement_height = 1200.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "weather"
-
-        [desktop_widgets.widget.desktop-widget-0000000000000006.settings]
-        color = "secondary"
-        shadow = false
-
-    [desktop_widgets.widget."desktop-widget-0000000000000001@HDMI-A-1"]
-    box_height = 216.0
-    box_width = 784.0
-    cx = 960.0
-    cy = 950.4
-    output = "HDMI-A-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "label"
-
-        [desktop_widgets.widget."desktop-widget-0000000000000001@HDMI-A-1".settings]
-        background_color = "surface_container"
-        opacity = 0.82
-        title = ""
-
-    [desktop_widgets.widget."desktop-widget-0000000000000002@HDMI-A-1"]
-    box_height = 115.2
-    box_width = 224.0
-    cx = 640.0
-    cy = 950.4
-    output = "HDMI-A-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 1.5707999467849731
-    type = "audio_visualizer"
-
-        [desktop_widgets.widget."desktop-widget-0000000000000002@HDMI-A-1".settings]
-        background = true
-        bands = 32
-        centered = true
-        color_1 = "primary"
-        color_2 = "tertiary"
-        mirrored = true
-        reversed = false
-        show_wave = false
-        show_when_idle = true
-
-    [desktop_widgets.widget."desktop-widget-0000000000000003@HDMI-A-1"]
-    box_height = 108.0
-    box_width = 496.0
-    cx = 960.0
-    cy = 997.2
-    output = "HDMI-A-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "noctalia/lyrics:desktop"
-
-    [desktop_widgets.widget."desktop-widget-0000000000000004@HDMI-A-1"]
-    box_height = 201.6
-    box_width = 128.0
-    cx = 1280.0
-    cy = 950.4
-    output = "HDMI-A-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "media_player"
-
-        [desktop_widgets.widget."desktop-widget-0000000000000004@HDMI-A-1".settings]
-        album_art_background = true
-        album_art_blur = 24
-        audio_visualizer = false
-        background = true
-        layout = "vertical"
-        shadow = false
-
     [desktop_widgets.widget."desktop-widget-0000000000000005@HDMI-A-1"]
     box_height = 86.4
     box_width = 244.0
@@ -222,6 +210,21 @@ widget_order = [
         color = "on_surface"
         shadow = false
 
+    [desktop_widgets.widget.desktop-widget-0000000000000006]
+    box_height = 96.0
+    box_width = 244.0
+    cx = 1086.0
+    cy = 992.0
+    output = "eDP-2"
+    placement_height = 1200.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "weather"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000006.settings]
+        color = "secondary"
+        shadow = false
+
     [desktop_widgets.widget."desktop-widget-0000000000000006@HDMI-A-1"]
     box_height = 86.4
     box_width = 244.0
@@ -237,11 +240,24 @@ widget_order = [
         color = "secondary"
         shadow = false
 
-
 [dock]
 active_opacity = 0.8499999810010195
 background_opacity = 0.8499999810010195
 inactive_opacity = 0.8499999810010195
+
+[idle]
+behavior_order = [ "lock", "screen-off" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    locked_timeout = 1800.0
+    timeout = 1800.0
 
 [location]
 address = "Nova Gorica, Slovenia"
@@ -359,11 +375,32 @@ angle_unit = "deg"
 precision = 4
 
 [plugins]
-enabled = [ "yuuto/calculator", "noctalia/lyrics" ]
+enabled = [ "noctalia/lyrics" ]
 
 [shell]
 settings_window_translucent = true
 umbriel_audio_provider_enabled = true
+
+    [[shell.session.actions]]
+    action = "lock"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "1"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "reboot"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "4"
+    variant = "default"
+
+    [[shell.session.actions]]
+    action = "shutdown"
+    countdown_seconds = 0.0
+    enabled = true
+    shortcut = "5"
+    variant = "destructive"
 
     [shell.shadow]
     direction = "down_right"
@@ -386,19 +423,19 @@ transition = [ "crt", "diamond", "disc", "fade", "golden", "honeycomb", "melt", 
     recursive = true
 
     [wallpaper.default]
-    path = "/home/atego/Pictures/wallpaper/Blue-Liliyes.jpg"
+    path = "/home/atego/Pictures/wallpaper/Next_Heir.jpg"
 
     [wallpaper.last]
-    path = "/home/atego/Pictures/wallpaper/Blue-Liliyes.jpg"
+    path = "/home/atego/Pictures/wallpaper/Next_Heir.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/atego/Pictures/wallpaper/Blue-Liliyes.jpg"
+    path = "/home/atego/Pictures/wallpaper/Next_Heir.jpg"
 
     [wallpaper.monitors.X11-1]
     path = "/home/atego/Pictures/wallpaper/Gray Ink.jpeg"
 
     [wallpaper.monitors.eDP-2]
-    path = "/home/atego/Pictures/wallpaper/Blue-Liliyes.jpg"
+    path = "/home/atego/Pictures/wallpaper/Next_Heir.jpg"
 
 [widget.bluetooth.actions]
 middle = "exec kitty bluetui"
