@@ -8,15 +8,35 @@ background_opacity = 0.8499999810010195
 end = [ "media", "network", "bluetooth", "volume", "brightness", "battery", "session" ]
 start = [ "wallpaper", "workspaces" ]
 
+[battery]
+warning_threshold = 27
+
+[bluetooth]
+connection_notifications = true
+
 [brightness]
 minimum_brightness = 0.04999999888241291
 sync_all_monitors = true
+
+[calendar]
+enabled = true
+refresh_minutes = 90
+
+    [calendar.account.personal_google]
+    name = "Personal Calendar"
+    type = "google"
+
+    [calendar.reminders]
+    all_day_digest_time = ""
+    default_lead_minutes = 0
+    enabled = false
+    use_event_reminders = false
 
 [control_center]
 width = 670
 
     [control_center.calendar]
-    show_events_card = false
+    show_events_location = true
 
 [desktop_widgets]
 schema_version = 2
@@ -262,8 +282,11 @@ behavior_order = [ "lock", "screen-off" ]
 [location]
 address = "Nova Gorica, Slovenia"
 
+[lockscreen]
+dnd = true
+
 [lockscreen_widgets]
-enabled = false
+enabled = true
 schema_version = 2
 widget_order = [ "lockscreen-login-box@X11-1", "lockscreen-login-box@eDP-2", "lockscreen-login-box@HDMI-A-1" ]
 
@@ -378,7 +401,9 @@ precision = 4
 enabled = [ "noctalia/lyrics" ]
 
 [shell]
+corner_radius_scale = 0.9000000134110451
 settings_window_translucent = true
+show_location = false
 umbriel_audio_provider_enabled = true
 
     [[shell.session.actions]]
@@ -405,10 +430,15 @@ umbriel_audio_provider_enabled = true
     [shell.shadow]
     direction = "down_right"
 
+[system.monitor]
+cpu_temp_activity_threshold = 65
+disk_poll_seconds = 30
+gpu_vram_activity_threshold = 70
+
 [theme]
 builtin = "Noctalia"
 community_palette = "Oxocarbon"
-custom_palette = "Pywal Colorthief"
+custom_palette = "Pywal"
 mode = "dark"
 source = "custom"
 wallpaper_scheme = "m3-content"
@@ -424,22 +454,25 @@ transition = [ "crt", "diamond", "disc", "fade", "golden", "honeycomb", "melt", 
     recursive = true
 
     [wallpaper.default]
-    path = "/home/atego/Pictures/wallpaper/Forest_Bridge.jpg"
+    path = "/home/atego/Pictures/wallpaper/Night_Mount_Fuji.jpg"
 
     [wallpaper.last]
-    path = "/home/atego/Pictures/wallpaper/Forest_Bridge.jpg"
+    path = "/home/atego/Pictures/wallpaper/Night_Mount_Fuji.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/atego/Pictures/wallpaper/Forest_Bridge.jpg"
+    path = "/home/atego/Pictures/wallpaper/Night_Mount_Fuji.jpg"
 
     [wallpaper.monitors.X11-1]
     path = "/home/atego/Pictures/wallpaper/Gray Ink.jpeg"
 
     [wallpaper.monitors.eDP-2]
-    path = "/home/atego/Pictures/wallpaper/Forest_Bridge.jpg"
+    path = "/home/atego/Pictures/wallpaper/Night_Mount_Fuji.jpg"
 
 [widget.bluetooth.actions]
 middle = "exec kitty bluetui"
+
+[widget.brightness.actions]
+middle = "exec autobright"
 
 [widget.clock.actions]
 middle = "desktop-widgets-toggle"
@@ -454,8 +487,11 @@ title_scroll = "on_hover"
     [widget.media.actions]
     middle = "exec kitty rmpc"
 
-[widget.network.actions]
-middle = "exec kitty nmtui"
+[widget.network]
+enabled = false
+
+    [widget.network.actions]
+    middle = "exec kitty nmtui"
 
 [widget.volume.actions]
 middle = "exec pavucontrol"
